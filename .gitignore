@@ -1,0 +1,8 @@
+/*
+!/.gitignore
+!/README.md
+!/CHANGELOG.md
+!/THIRD_PARTY_NOTICES.md
+!/docs/
+/docs/*
+!/docs/使用说明.md
