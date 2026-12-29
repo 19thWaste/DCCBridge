@@ -1,6 +1,6 @@
-# DCC Bridge 0.63 for Windows x64
+# DCC Bridge 0.63.1 for Windows x64
 
-**[Download 0.63 / 下载绿色版](https://github.com/19thWaste/DCCBridge/releases/download/v0.63/DCCBridge-0.63.zip)** · [中文说明](docs/使用说明.md) · [Changelog](CHANGELOG.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+**[Download 0.63.1 / 下载绿色版](https://github.com/19thWaste/DCCBridge/releases/download/v0.63.1/DCCBridge-0.63.1.zip)** · [中文说明](docs/使用说明.md) · [Changelog](CHANGELOG.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 By taqichoma · [Releases](https://github.com/19thWaste/DCCBridge/releases/latest) · [Issues](https://github.com/19thWaste/DCCBridge/issues)
 
@@ -8,10 +8,14 @@ Send selected objects from Unreal Editor to Blender, Maya or 3ds Max and return 
 
 ## Start here
 
-1. Download **DCCBridge-0.63.zip** from Releases. Extract the entire folder to a writable local drive. Keep **DCCBridge.exe** beside **app**. You need Windows 10 or 11 x64, .NET Framework 4.8 and the host applications you use.
+1. Download **DCCBridge-0.63.1.zip** from Releases. Extract the entire folder to a writable local drive. Keep **DCCBridge.exe** beside **app**. You need Windows 10 or 11 x64, .NET Framework 4.8 and the host applications you use.
 2. Open Bridge before your DCC. It checks receiver scripts for the current Windows user. If the host was open during installation, save and restart it, then click **Refresh**. If several windows are open, verify the file and PID.
 3. Bridge follows the Windows UI language on first launch. On a Chinese system, click **English** in the sidebar, confirm and restart Bridge. Select **中文** to switch back. The globe icon opens the language setting in narrow windows. Host scripts, Maya mapping tools and raw logs may contain Chinese.
 4. For UE, enable **Python Editor Script Plugin** and **Editor Scripting Utilities** and reopen the project. Choose your project and click **Connect**. Follow the fallback instructions if the local bridge is unavailable. Use a test scene first. Direct DCC transfers work without UE.
+
+## Animation mesh selection
+
+Select an Animation Sequence in the UE Content Browser. Bridge checks compatible selected meshes, the animation preview, the Skeleton preview and the Asset Registry in order. If several matches remain, filter by mesh name or path and confirm one. Cancel stops export. If the selection changes, send again. If there is no match, select a matching Skeletal Mesh alongside the sequence. A Skeleton alone is insufficient. Export animation sends bones and motion only. Use Export skin for geometry.
 
 ## Round trips
 

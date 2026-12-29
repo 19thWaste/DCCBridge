@@ -1,3 +1,29 @@
+# DCC Bridge 0.63.1 · Windows x64
+
+**[Download DCCBridge-0.63.1.zip](https://github.com/19thWaste/DCCBridge/releases/download/v0.63.1/DCCBridge-0.63.1.zip)** · [English guide](https://github.com/19thWaste/DCCBridge/blob/v0.63.1/README.md) · [中文说明](https://github.com/19thWaste/DCCBridge/blob/v0.63.1/docs/使用说明.md)
+
+By taqichoma · Windows 10/11 x64 · .NET Framework 4.8
+
+### UE animation export
+
+Select an Animation Sequence in the UE Content Browser. Bridge checks compatible selected meshes, the animation preview, the Skeleton preview and the Asset Registry in order. If several matches remain, filter by mesh name or path and confirm one. Cancel stops export. If the selection changes, send again. If there is no match, select a matching Skeletal Mesh alongside the sequence. A Skeleton alone is insufficient. Export animation sends bones and motion only. Use Export skin for geometry.
+
+In 0.63, finish pending returns, open **Updates** and click **Install update**. Launch the new version. Save and reopen UE if it still has the previous receiver loaded. Older versions need a manual download. Extract the full ZIP to a short writable path to avoid Windows path length limits. For offline updates, keep the matching ZIP and DCCBridge-update.json together. GitHub source archives contain only documentation.
+
+Verified single-clip export in an isolated custom UE 4.26.1 project. UE 5.7.4 testing covered registry lookup only.
+
+### UE 动画导出修复
+
+在 UE 内容浏览器可以单选动画。Bridge 依次检查选中的同骨架网格、动画预览、骨架预览和资产注册表。若仍有多个候选，请在弹窗搜索并确认网格。取消不会导出，改变选区后请重新发送。无法找到时同时选中一个匹配的 Skeletal Mesh（骨骼网格），请勿用 Skeleton（骨架）代替。导出动画序列只发送动画和骨架，模型请另用导出蒙皮模型。
+
+0.63 用户请先完成回传，点 **检查更新** → **安装新版**，启动新版。若 UE 仍加载旧接收端，请保存工作后重开 UE。更早版本请下载完整 ZIP，解压到较短的可写路径，避免 Windows 路径过长。离线升级请把同版 ZIP 和 DCCBridge-update.json 放在一起。
+
+已在隔离的定制 UE 4.26.1 工程验证单选动画导出。UE 5.7.4 本次仅验证资产注册表查询。
+
+ZIP SHA-256 `B9F061C740D3083378A1F4887AAA9698B2D8E91DE7A6C02D0540B09210B5D7D0`
+
+---
+
 # DCC Bridge 0.63 · Windows x64
 
 **[Download DCCBridge-0.63.zip](https://github.com/19thWaste/DCCBridge/releases/download/v0.63/DCCBridge-0.63.zip)** · [English guide](https://github.com/19thWaste/DCCBridge/blob/v0.63/README.md) · [中文说明](https://github.com/19thWaste/DCCBridge/blob/v0.63/docs/使用说明.md)
