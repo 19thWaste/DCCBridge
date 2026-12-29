@@ -1,23 +1,38 @@
-# DCC Bridge
+# DCC Bridge 0.63 for Windows x64
 
-**Windows x64 · 作者 taqichoma**
+**[Download 0.63 / 下载绿色版](https://github.com/19thWaste/DCCBridge/releases/download/v0.63/DCCBridge-0.63.zip)** · [中文说明](docs/使用说明.md) · [Changelog](CHANGELOG.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-[下载 0.62.1 绿色版](https://github.com/19thWaste/DCCBridge/releases/download/v0.62.1/DCCBridge-0.62.1.zip) · [版本记录](CHANGELOG.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+By taqichoma · [Releases](https://github.com/19thWaste/DCCBridge/releases/latest) · [Issues](https://github.com/19thWaste/DCCBridge/issues)
 
-DCC Bridge 是一款桌面工具。你可以把 UE 关卡中的选中物体送到 Blender、Maya 或 3ds Max 编辑，再按原位置回传。三款 DCC 软件之间也可以直接传输选中对象。
+Send selected objects from Unreal Editor to Blender, Maya or 3ds Max and return edits at the original placement. You can also transfer selected meshes directly between these three applications.
 
-这是公开发行仓库，用于提供程序、使用说明和问题反馈。开发仓库保持私有。发行包包含软件运行所需的 Python 和 JavaScript 脚本。
+## Start here
 
-## 下载与运行
+1. Download **DCCBridge-0.63.zip** from Releases. Extract the entire folder to a writable local drive. Keep **DCCBridge.exe** beside **app**. You need Windows 10 or 11 x64, .NET Framework 4.8 and the host applications you use.
+2. Open Bridge before your DCC. It checks receiver scripts for the current Windows user. If the host was open during installation, save and restart it, then click **Refresh**. If several windows are open, verify the file and PID.
+3. Bridge follows the Windows UI language on first launch. On a Chinese system, click **English** in the sidebar, confirm and restart Bridge. Select **中文** to switch back. The globe icon opens the language setting in narrow windows. Host scripts, Maya mapping tools and raw logs may contain Chinese.
+4. For UE, enable **Python Editor Script Plugin** and **Editor Scripting Utilities** and reopen the project. Choose your project and click **Connect**. Follow the fallback instructions if the local bridge is unavailable. Use a test scene first. Direct DCC transfers work without UE.
 
-1. 在 [Releases](https://github.com/19thWaste/DCCBridge/releases) 的 **Assets** 中选择 `DCCBridge-版本号.zip`。GitHub 自动生成的 Source code 压缩包只含本站资料。
-2. 将整个 ZIP 解压到可写的本地目录，双击根目录的 `DCCBridge.exe`，保留同级的 `app` 文件夹。
-3. 首次启动会检查并配置当前用户的 DCC 接收脚本。建议先打开 Bridge，再启动宿主。使用 UE 时请在工程中启用 Python Editor Script Plugin 和 Editor Scripting Utilities，再选择并连接目标编辑器。
+## Round trips
 
-需要 Windows 10 或 11 x64、.NET Framework 4.8，以及你要使用的宿主软件和授权。安装和连接细节见[使用说明](docs/使用说明.md)。
+- **UE ↔ DCC**. Choose Level selection or Content Browser, the editing application and the receiver window. Preview the selected items. Choose Center or World, mesh sharing and material options. Send and edit. Use **Check edits**, choose what to return, confirm and inspect in UE. Save manually. Original texture and asset replacements affect every reference. Keep backups.
+- **Maya animation**. Select an Animation Sequence in the UE Content Browser. Include a matching skeletal mesh if the preview is ambiguous. Choose Maya, then **Export animation** for a clip or **Export skin** for a reference mesh. To bake, open the rig first, use centimeters, degrees and Y up, match the frame rate, restore the reference pose and enable **Map and bake controls**. Review mappings, validate and bake to a new layer. Keep the reference skeleton, job folder and layer. Return an animation copy first. Custom constraints and complex IK require rig-specific checks.
+- **DCC ↔ DCC**. Choose source and destination, select meshes, then click **Send selection**. Keep both files open and avoid Save As. Click **Check and return** and review changes. Save manually.
+- **Import scene**. Choose a Blender file, trusted Three.js page or ScenePack v2 scene.json. Check the output, map mode and asset root. Use **Check scene**, then **Build package** or **Import to UE**. HTML can run scripts and access local resources and the network. Saving can trigger source control.
+- **Clean up**. Review registered files first. Import files can be permanently deleted. Removing job history may break returns and external texture links.
 
-## 使用前
+## Updates and recovery
 
-- 首次往返请用测试场景中的一个静态网格。回传前核对目标工程、对象和材质选项。替换共享贴图会影响其他引用它的对象。
-- 更换版本前，完成待回传的任务，保存工作并退出旧版。请保留旧目录直到确认任务已完成。
-- [报告问题](https://github.com/19thWaste/DCCBridge/issues)时请提供 Bridge 版本、宿主版本、复现步骤和脱敏错误信息。公开页面请勿上传真实工程、资产、完整日志或凭据。
+Versions up to 0.62.1 need one manual download. Finish pending returns and save your work first. Keep your previous folder. Receiver scripts already loaded in a host may need a restart.
+
+From 0.63, open **Updates** in the sidebar. Bridge checks the public GitHub release at startup once a day when enabled. This sends a normal HTTPS request with the app version. Project names and files are excluded. A successful update check never installs by itself.
+
+1. Review the version and destination. Click **Install update** and confirm. Bridge checks the release signature, size and SHA-256 and unpacks to a new folder beside the old one.
+2. For an offline update, put **DCCBridge-update.json** and the corresponding ZIP in one folder. Choose **Offline update** and open the JSON file. The same checks apply.
+3. Launch the new version when prompted and update any shortcuts. Existing jobs stay in their original folder. To go back, finish active jobs, exit Bridge and launch the previous EXE. Receiver changes may require removal from the newer version and re-enabling in the older one.
+
+Official UE 4.26 and 4.27 and every host/version combination have not been tested. UE 4.6 requires a separate native integration. Report issues with versions and sanitized steps only. Keep assets, credentials and full logs private.
+
+## 中文快速开始
+
+下载上方完整 ZIP，解压后运行 DCCBridge.exe。中文 Windows 默认显示中文，英文系统可点侧栏 **中文**，重启切换。旧版请先完成回传再升级。公开仓库用于文档、下载和反馈。发行包包含运行所需的 Python 和 JavaScript 脚本。
