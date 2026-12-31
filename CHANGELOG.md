@@ -1,3 +1,38 @@
+# DCC Bridge 0.64.1 · Windows x64
+
+**[Download DCCBridge-0.64.1.zip](https://github.com/19thWaste/DCCBridge/releases/download/v0.64.1/DCCBridge-0.64.1.zip)** · [Upgrade manifest](https://github.com/19thWaste/DCCBridge/releases/download/v0.64.1/DCCBridge-update.json) · [English](https://github.com/19thWaste/DCCBridge/blob/v0.64.1/README.md) · [中文说明](https://github.com/19thWaste/DCCBridge/blob/v0.64.1/docs/使用说明.md)
+
+By taqichoma · Windows 10/11 x64 · .NET Framework 4.8
+
+### Blender 5.3.1 for scene imports
+
+Open Import scene → Blender runtime. Blender 5.3 is preferred by default, and installing 5.3.1 is sufficient. UE full package import, Cycles material baking, and Godot static conversion are all supported. You can still manually select 4.5, and already connected windows will not switch. To reproduce UV from an unapplied Bevel modifier in an old scene, use 4.5 on the original file.
+
+Bridge checks the saved file version before conversion. If you select 4.5 for a file saved in 5.3, switch back to 5.3 and retry. Check the log for the version used.
+
+Finish pending returns first. In 0.64 choose **Updates → Install update**. For a fresh install, extract the complete ZIP to a writable folder. For an offline update, put both attachments together and select the JSON in **Offline update**. Keep the old folder for previous jobs and rollback.
+
+### 场景导入支持 Blender 5.3.1
+
+进入「导入场景 → 后台 Blender」。默认优先使用 Blender 5.3，安装 5.3.1 即可。UE 整包导入、Cycles 材质烘焙和 Godot 静态转换都支持。仍可手动选择 4.5，已连接的窗口不会切换。若需要复现旧场景中未应用的倒角修改器 UV，请使用 4.5 处理原版文件。
+
+转换时会检查文件版本。如果用 4.5 打开 5.3 保存的场景，Bridge 会提示切回 5.3。日志会显示实际使用的版本。
+
+先完成旧任务的回传。0.64 用户可点 **检查更新 → 安装新版**。首次安装请下载完整 ZIP，解压到可写目录。离线升级时，将两份附件放在一起，点 **离线升级** 选择 JSON。保留旧目录以便查看历史任务和回退。
+
+### SHA-256
+
+| File | Bytes | SHA-256 |
+| --- | --- | --- |
+| DCCBridge-0.64.1.zip | 47,917,044 | `1D8E370B1BC73D2D37165433A63FA89FDB85F00D86DD2EC4A03367E34B2C6555` |
+| DCCBridge-update.json | 639 | `83D092007BA8916D609D3404975883D75008BE70FA15D4DC4C57DFE9A6A0EC26` |
+
+Bridge verifies the update manifest signature. GitHub source archives contain documentation only.
+
+签名清单用于软件内升级验证。GitHub 自动生成的源码包仅包含说明文档。
+
+---
+
 # DCC Bridge 0.64 · Windows x64
 
 **[Download DCCBridge-0.64.zip](https://github.com/19thWaste/DCCBridge/releases/download/v0.64/DCCBridge-0.64.zip)** · [Upgrade manifest](https://github.com/19thWaste/DCCBridge/releases/download/v0.64/DCCBridge-update.json) · [English](https://github.com/19thWaste/DCCBridge/blob/v0.64/README.md) · [中文说明](https://github.com/19thWaste/DCCBridge/blob/v0.64/docs/使用说明.md)

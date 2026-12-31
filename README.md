@@ -1,6 +1,6 @@
-# DCC Bridge 0.64 for Windows x64
+# DCC Bridge 0.64.1 for Windows x64
 
-**[Download 0.64 / 下载绿色版](https://github.com/19thWaste/DCCBridge/releases/download/v0.64/DCCBridge-0.64.zip)** · [中文说明](docs/使用说明.md) · [Changelog](CHANGELOG.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+**[Download 0.64.1 / 下载绿色版](https://github.com/19thWaste/DCCBridge/releases/download/v0.64.1/DCCBridge-0.64.1.zip)** · [中文说明](docs/使用说明.md) · [Changelog](CHANGELOG.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 By taqichoma · [Releases](https://github.com/19thWaste/DCCBridge/releases/latest) · [Issues](https://github.com/19thWaste/DCCBridge/issues)
 
@@ -8,10 +8,16 @@ Send selected objects from Unreal Editor to Blender, Maya or 3ds Max and return 
 
 ## Start here
 
-1. Download **DCCBridge-0.64.zip** from Releases. Extract the entire folder to a writable local drive. Keep **DCCBridge.exe** beside **app**. You need Windows 10 or 11 x64, .NET Framework 4.8 and the host applications you use.
+1. Download **DCCBridge-0.64.1.zip** from Releases. Extract the entire folder to a writable local drive. Keep **DCCBridge.exe** beside **app**. You need Windows 10 or 11 x64, .NET Framework 4.8 and the host applications you use.
 2. Open Bridge before your DCC. It checks receiver scripts for the current Windows user. If the host was open during installation, save and restart it, then click **Refresh**. If several windows are open, verify the file and PID.
 3. Bridge follows the Windows UI language on first launch. On a Chinese system, click **English** in the sidebar, confirm and restart Bridge. Select **中文** to switch back. The globe icon opens the language setting in narrow windows. Host scripts, Maya mapping tools and raw logs may contain Chinese.
 4. For UE, enable **Python Editor Script Plugin** and **Editor Scripting Utilities** and reopen the project. Choose your project and click **Connect**. Follow the fallback instructions if the local bridge is unavailable. Use a test scene first. Direct DCC transfers work without UE.
+
+## Blender 5.3.1 for scene imports
+
+Open Import scene → Blender runtime. Blender 5.3 is preferred by default, and installing 5.3.1 is sufficient. UE full package import, Cycles material baking, and Godot static conversion are all supported. You can still manually select 4.5, and already connected windows will not switch. To reproduce UV from an unapplied Bevel modifier in an old scene, use 4.5 on the original file.
+
+Bridge checks the saved file version before conversion. If you select 4.5 for a file saved in 5.3, switch back to 5.3 and retry. Check the log for the version used.
 
 ## Godot workflows in 0.64
 
@@ -52,5 +58,9 @@ Official UE 4.26 and 4.27 and every host/version combination have not been teste
 ## 中文快速开始
 
 下载上方完整 ZIP，解压后运行 DCCBridge.exe。中文 Windows 默认显示中文，英文系统可点侧栏 **中文**，重启切换。旧版请先完成回传再升级。公开仓库用于文档、下载和反馈。发行包包含运行所需的 Python、JavaScript 和 Godot 脚本。
+
+进入「导入场景 → 后台 Blender」。默认优先使用 Blender 5.3，安装 5.3.1 即可。UE 整包导入、Cycles 材质烘焙和 Godot 静态转换都支持。仍可手动选择 4.5，已连接的窗口不会切换。若需要复现旧场景中未应用的倒角修改器 UV，请使用 4.5 处理原版文件。
+
+转换时会检查文件版本。如果用 4.5 打开 5.3 保存的场景，Bridge 会提示切回 5.3。日志会显示实际使用的版本。
 
 前往 **导入场景 → Godot** 安装工程插件。若已安装旧版，请先在 Godot 中停用。详见[中文说明](docs/使用说明.md)。
