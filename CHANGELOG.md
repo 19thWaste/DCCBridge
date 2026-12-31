@@ -1,3 +1,33 @@
+# DCC Bridge 0.64 · Windows x64
+
+**[Download DCCBridge-0.64.zip](https://github.com/19thWaste/DCCBridge/releases/download/v0.64/DCCBridge-0.64.zip)** · [Upgrade manifest](https://github.com/19thWaste/DCCBridge/releases/download/v0.64/DCCBridge-update.json) · [English](https://github.com/19thWaste/DCCBridge/blob/v0.64/README.md) · [中文说明](https://github.com/19thWaste/DCCBridge/blob/v0.64/docs/使用说明.md)
+
+By taqichoma · Windows 10/11 x64 · .NET Framework 4.8
+
+### Godot 4.8
+
+- Import Blender or ScenePack scenes into Godot, export an offline GLB or start a new UE import from selected static nodes and files.
+- Send a static UE selection to Godot. Choose transforms, meshes, material parameters and texture copies to return. Resume eligible jobs after reopening the saved scene.
+- Try skin editing with UE 5.7 and Geometry Script. Return LOD0 positions and weights from one mesh to an unsaved UE copy. Check it before saving. Keep the skeleton and topology unchanged. Animation transfer is outside this workflow. Skin tests used synthetic samples in UE 5.7.4 and Godot 4.8.
+
+Finish pending returns. In 0.63 or 0.63.1, use **Updates → Install update**. Otherwise extract the entire ZIP to a short, writable folder. For offline updates, keep both assets together and open the JSON from **Offline update**. GitHub source archives contain documentation only.
+
+In Godot, disable any earlier DCC Bridge plugin. In **Import scene → Godot**, install the plugin for your project.godot, then enable it in Godot and reconnect. Save and restart hosts that still have an older receiver loaded.
+
+### Godot 4.8 工作流
+
+- 可将 Blender 和 ScenePack 场景导入 Godot，离线导出 GLB，或选中 Godot 静态节点和文件发起 UE 导入。
+- UE 静态选区可发到 Godot 编辑，按需回传变换、网格、材质参数和贴图副本。保存原场景后，符合条件的任务可在重连后恢复。
+- 蒙皮试用功能需要 UE 5.7 和 Geometry Script。单个骨骼网格仅回传 LOD0 点位和权重，生成未保存的 UE 新副本。检查后请手动保存。需保留骨架和拓扑，不传动画。蒙皮测试使用 UE 5.7.4 与 Godot 4.8 合成样例。
+
+请先完成旧任务。0.63 和 0.63.1 可点 **检查更新 → 安装新版**。也可下载完整 ZIP，解压到较短的可写目录。离线升级时请将两份附件放在一起，点 **离线升级** 选择 JSON。GitHub 自动生成的源码包仅含说明文档。
+
+若工程已有旧插件，请先在 Godot 中停用。到 **导入场景 → Godot** 点 **安装插件**，选择 project.godot，在 Godot 中启用插件后重新连接。仍在使用旧接收器的宿主请先保存工作再重启。
+
+ZIP SHA-256 `D64DF62398FBDECFC4744CD8F62B0C2371B1352777548166AC35850FA68DABEB`
+
+---
+
 # DCC Bridge 0.63.1 · Windows x64
 
 **[Download DCCBridge-0.63.1.zip](https://github.com/19thWaste/DCCBridge/releases/download/v0.63.1/DCCBridge-0.63.1.zip)** · [English guide](https://github.com/19thWaste/DCCBridge/blob/v0.63.1/README.md) · [中文说明](https://github.com/19thWaste/DCCBridge/blob/v0.63.1/docs/使用说明.md)
